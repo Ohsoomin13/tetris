@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Tetris — Stack your focus</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Tetris 홈"><span class="brand-mark">▦</span><span>TETRIS<span class="brand-dot">.</span></span></a>
+      <div class="top-note"><span class="live-dot"></span> CLASSIC MODE <span class="note-divider">/</span> ENDLESS</div>
+      <button id="sound-toggle" class="icon-button" type="button" aria-label="사운드 안내" title="사운드 효과는 제공되지 않습니다">♫<span class="sound-slash"></span></button>
+    </header>
+
+    <section class="game-layout" aria-label="테트리스 게임">
+      <aside class="side-panel left-panel">
+        <div class="panel-label">HOLD <span>⟲</span></div>
+        <div class="preview-frame hold-frame"><canvas id="hold-canvas" width="160" height="120" aria-label="홀드 블록 미리보기"></canvas><span id="hold-empty" class="empty-note">비어 있음</span></div>
+        <div class="hold-tip"><kbd>C</kbd> 또는 <kbd>⇧</kbd><br>블록 보관하기</div>
+        <div class="stat-card">
+          <span class="panel-label">LEVEL</span>
+          <strong id="level">01</strong>
+          <div class="level-track"><span id="level-progress"></span></div>
+          <small><span id="lines-to-next">10</span>줄 남음</small>
+        </div>
+      </aside>
+
+      <section class="board-column">
+        <div class="board-heading"><div><span class="eyebrow">YOUR PLAYGROUND</span><h1>한 줄씩, <em>집중.</em></h1></div><div class="game-status"><span class="status-indicator" id="status-indicator"></span><span id="status-label">READY</span></div></div>
+        <div class="board-hud" aria-label="현재 점수"><span class="hud-caption">SCORE</span><strong id="score">000000</strong><span class="hud-hint">현재 점수</span></div>
+        <div class="board-wrap">
+          <canvas id="game-canvas" width="300" height="600" aria-label="테트리스 게임 보드"></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-card"><div id="overlay-icon" class="overlay-icon">▦</div><p id="overlay-eyebrow" class="eyebrow">READY WHEN YOU ARE</p><h2 id="overlay-title">시작해 볼까요?</h2><p id="overlay-copy">블록을 쌓아 가로줄을 완성하세요.</p><button id="start-button" class="primary-button" type="button">게임 시작 <span>→</span></button><small>방향키 또는 버튼으로 조작</small></div>
+          </div>
+        </div>
+        <div class="board-footer"><span>BEST <strong id="best-score">000000</strong></span><span class="footer-right">⏱ <strong id="time-played">00:00</strong></span></div>
+      </section>
+
+      <aside class="side-panel right-panel">
+        <div class="panel-label">UP NEXT <span>✳</span></div>
+        <div class="preview-frame next-frame"><canvas id="next-canvas" width="160" height="300" aria-label="다음 블록 미리보기"></canvas></div>
+        <div class="stat-card score-card"><span class="panel-label">LINES</span><strong id="lines">00</strong><small>완성한 줄</small></div>
+        <div class="mini-tip"><span class="tip-spark">✦</span><p>콤보를 이어가면<br><b>더 높은 점수!</b></p></div>
+      </aside>
+    </section>
+
+    <section class="controls" aria-label="조작 안내">
+      <div class="control-group"><span class="control-title">이동</span><span class="key-cluster"><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><span class="control-caption">좌 / 아래 / 우</span></div>
+      <div class="control-group"><span class="control-title">회전</span><span class="key-cluster"><kbd>↑</kbd></span><span class="control-caption">시계 방향 회전</span></div>
+      <div class="control-group"><span class="control-title">드롭</span><span class="key-cluster"><kbd>SPACE</kbd></span><span class="control-caption">즉시 떨어뜨리기</span></div>
+      <div class="control-group"><span class="control-title">홀드</span><span class="key-cluster"><kbd>C</kbd><kbd>SHIFT</kbd></span><span class="control-caption">블록 바꿔두기</span></div>
+      <div class="control-group"><span class="control-title">일시정지</span><span class="key-cluster"><kbd>P</kbd><kbd>ESC</kbd></span><span class="control-caption">잠깐 쉬어가기</span></div>
+    </section>
+    <p class="control-note">이동 키를 누른 채 회전 키를 함께 누르면 동시에 조작할 수 있어요.</p>
+    <footer class="page-footer"><span>클래식 블록 퍼즐, 나만의 페이스로.</span><span>MADE FOR THE NEXT MOVE <b>✳</b></span></footer>
+  </main>
+</body>
+</html>
